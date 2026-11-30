@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic the Hedgehog - Green Hill Zone</title>
+    <link rel="stylesheet" href="/CSS/musicgreenhillZone.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cabeçalho / Título -->
+        <header class="sonic-header">
+            <h1>GREEN HILL ZONE</h1>
+            <p class="subtitle">O clássico absoluto de Sonic 1</p>
+        </header>
+
+        <!-- Seção de Descrição -->
+        <section class="description-section">
+            <h2>Sobre a Fase</h2>
+            <p>
+                A <strong>Green Hill Zone</strong> é a primeira zona do jogo <em>Sonic the Hedgehog</em> de 1991. 
+                Com suas colinas verdejantes, loops icônicos, coqueiros e o mar azul ao fundo, ela se tornou o maior 
+                símbolo da franquia. É o lugar perfeito para testar a velocidade do ouriço mais famoso do mundo!
+            </p>
+        </section>
+
+        <!-- Player de Música -->
+        <section class="music-player">
+            <h3>Trilha Sonora Oficial</h3>
+            
+            <!-- Elemento de áudio nativo -->
+            <audio id="bgm-sonic" src="https://soundhelix.com"></audio>
+
+            <!-- Linha de controle do tempo da música -->
+            <div class="timeline-container">
+                <input type="range" id="seek-bar" value="0" max="100" step="0.1">
+            </div>
+
+            <!-- Botões Amarelos -->
+            <div class="controls">
+                <button class="btn-sonic" onclick="playMusic()">▶ Tocar</button>
+                <button class="btn-sonic" onclick="pauseMusic()">⏸ Pausar</button>
+            </div>
+            
+            <p class="now-playing">Tocando agora: <span>Green Hill Zone Theme</span></p>
+        </section>
+    </div>
+
+    <!-- Script para controlar o player e a barra de progresso -->
+    <script>
+        const audio = document.getElementById('bgm-sonic');
+        const seekBar = document.getElementById('seek-bar');
+
+        function playMusic() {
+            audio.play();
+        }
+
+        function pauseMusic() {
+            audio.pause();
+        }
+
+        // Atualiza a barra de progresso conforme a música toca
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const value = (audio.currentTime / audio.duration) * 100;
+                seekBar.value = value;
+            }
+        });
+
+        // Muda o momento da música quando você arrasta ou clica na barra
+        seekBar.addEventListener('input', () => {
+            const time = (seekBar.value / 100) * audio.duration;
+            audio.currentTime = time;
+        });
+    </script>
+</body>
+</html>

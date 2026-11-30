@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Comic Universe - Galeria HQ</title>
+    <style>
+/* ==========================================================================
+   1. RESET & BASE (CORES DO SITE PRINCIPAL)
+========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f141c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #002fbe;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffe600;
+}
+
+body {
+    background-color: #000000;
+    background-image:
+        radial-gradient(#ffe600 18%, transparent 19%),
+        radial-gradient(#ffe600 18%, transparent 19%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: #ffe600;
+    overflow-x: hidden;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (ESTILO SONICTUBE)
+========================================================================== */
+header {
+    background: linear-gradient(90deg, #002fbe 0%, #001a80 150%);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 4px solid #ffe600;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #000000;
+    background-color: #ffe600;
+    background-image: 
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2), 3px 3px 0 #e50000;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #e6f0ff;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   3. LAYOUT & GALERIA DE QUADRINHOS
+========================================================================== */
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    width: 100%;
+    flex: 1;
+}
+
+.comic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+/* ==========================================================================
+   4. CARDS DE HQ (ESTILO SONICTUBE)
+========================================================================== */
+.comic-card {
+    background: #141b29;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.comic-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px #ffe600;
+}
+
+.comic-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e50000;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.comic-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: #1a2436;
+    overflow: hidden;
+}
+
+.comic-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.3s ease;
+}
+
+.comic-card:hover .comic-image-wrapper img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.comic-details {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.comic-issue {
+    font-size: 12px;
+    color: #ffe600;
+    font-weight: 600;
+    border: 1.5px solid #e50000;
+    border-radius: 4px;
+    padding: 2px 8px;
+    display: inline-block;
+    align-self: flex-start;
+    background: linear-gradient(135deg, rgba(229, 0, 0, 0.15), rgba(0, 0, 0, 0.3));
+    box-shadow: 0 0 8px rgba(229, 0, 0, 0.5), inset 0 0 6px rgba(255, 230, 0, 0.12);
+    text-shadow: 0 0 3px rgba(255, 230, 0, 0.8), 0 0 6px rgba(229, 0, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.comic-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: #ffe600;
+    border: 2px solid #e50000;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: linear-gradient(135deg, rgba(229, 0, 0, 0.12), rgba(0, 0, 0, 0.25));
+    box-shadow: 0 0 10px rgba(229, 0, 0, 0.55), 0 0 20px rgba(229, 0, 0, 0.25), inset 0 0 8px rgba(255, 230, 0, 0.15);
+    text-shadow: 0 0 4px rgba(255, 230, 0, 0.9), 0 0 8px rgba(229, 0, 0, 0.6);
+}
+
+.comic-description {
+    font-size: 13px;
+    color: #e6f0ff;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.comic-btn {
+    background: #ffe600;
+    color: #000000;
+    font-weight: 800;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 2px 2px 0 #e50000;
+}
+
+.comic-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.4), 2px 2px 0 #e50000;
+}
+
+/* ==========================================================================
+   5. RESPONSIVO
+========================================================================== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .comic-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>QUADRINHOS</h1>
+        <p>Explore as edições mais épicas, arcos de história e artes exclusivas do universo de quadrinhos do Ouriço Azul.</p>
+    </header>
+
+    <!-- Área da Galeria -->
+    <div class="main-container">
+        <div class="comic-grid">
+
+            <!-- CAPA 01 -->
+            <div class="comic-card">
+                <span class="comic-badge">Destaque</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho1.jpg" alt="Sonic The Hedgehog Edição 1">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #01</span>
+                    <h2 class="comic-title">O Começo de uma Nova Era</h2>
+                    <p class="comic-description">Neo Metal Sonic ativa um exército remanescente de Badniks. Sonic precisa se aliar a velhos amigos para conter a ameaça.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 02 - CONFIGURADA PARA ABRIR O LEITOR EM SAGAvirus.html -->
+            <div class="comic-card">
+                <span class="comic-badge">Arco Vírus</span>
+                <div class="comic-image-wrapper">
+                    <a href="SAGAvirus.html">
+                        <img src="img/quadrinho2.jpg" alt="Sonic The Hedgehog Edição 15">
+                    </a>
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #15</span>
+                    <h2 class="comic-title">A Saga do Zombot</h2>
+                    <p class="comic-description">O vírus de metal do Dr. Eggman começa a se espalhar descontroladamente, transformando cidadãos e heróis em robôs orgânicos.</p>
+                    <a href="SAGAvirus.html" class="comic-btn">🚀 Ler HQ Agora</a>
+                </div>
+            </div>
+
+            <!-- CAPA 03 -->
+            <div class="comic-card">
+                <span class="comic-badge">Raro</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho3.jpg" alt="Sonic The Hedgehog Edição Especial">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">Archie Comics — Clássico</span>
+                    <h2 class="comic-title">Confronto Multiverso</h2>
+                    <p class="comic-description">Uma viagem nostálgica pelas realidades alternativas dos Guerreiros da Liberdade em uma das fases mais marcantes dos quadrinhos.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 04 -->
+            <div class="comic-card">
+                <span class="comic-badge">Ação Total</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho4.jpg" alt="Sonic e Shadow Confronto de Rivais">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #24</span>
+                    <h2 class="comic-title">Aliança Inevitável</h2>
+                    <p class="comic-description">Sonic e Shadow precisam superar suas diferenças ideológicas para enfrentar uma ameaça iminente que coloca o planeta em risco.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 05 -->
+            <div class="comic-card">
+                <span class="comic-badge">Imperdível</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho5.jpg" alt="Sonic Edição 5">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #50</span>
+                    <h2 class="comic-title">O Confronto Final contra o Imperador</h2>
+                    <p class="comic-description">A conclusão épica da batalha pelo controle do Master Emerald, reunindo todos os heróis em um esforço supremo.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 06 -->
+            <div class="comic-card">
+                <span class="comic-badge">Especial</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho6.jpg" alt="Sonic Edição 6">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">Fleetway — Edição Especial</span>
+                    <h2 class="comic-title">Super Sonic Descontrolado</h2>
+                    <p class="comic-description">A forma Super de Sonic ganha consciência própria, colocando o ouriço em uma corrida contra o tempo para salvar a si mesmo.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 07 -->
+            <div class="comic-card">
+                <span class="comic-badge">Clássico</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/228817910dc657e17b966077b15a014b.jpg" alt="Sonic Edição 7">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">Archie Comics — Edição #100</span>
+                    <h2 class="comic-title">O Legado de Mobius</h2>
+                    <p class="comic-description">Uma edição comemorativa dupla celebrando os maiores momentos, batalhas e segredos do passado esquecido de Mobius.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 08 -->
+            <div class="comic-card">
+                <span class="comic-badge">Nova Fase</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/IDW56CoverA1.webp" alt="Sonic Edição 8">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Anual 2026</span>
+                    <h2 class="comic-title">Missão Secreta da G.U.N.</h2>
+                    <p class="comic-description">Shadow e Rouge lideram uma operação de infiltração de alto risco nas profundezas das bases ocultas de Eggman.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Efeito interativo de anel dourado ao clicar nos botões dos quadrinhos
+        const comicButtons = document.querySelectorAll(".comic-btn");
+
+        comicButtons.forEach(btn => {
+            btn.addEventListener("click", function (e) {
+                const ringNotification = document.createElement("div");
+                ringNotification.innerHTML = "🪙 Abrindo Leitor de HQ...";
+                ringNotification.style.cssText = `
+                    position: fixed;
+                    bottom: 25px;
+                    right: 25px;
+                    background: #ffe600;
+                    color: #000000;
+                    font-weight: 900;
+                    padding: 10px 18px;
+                    border-radius: 30px;
+                    box-shadow: 0 0 15px #ffe600, 3px 3px 0 #e50000;
+                    z-index: 9999;
+                    font-size: 14px;
+                    pointer-events: none;
+                    animation: floatRing 1s ease forwards;
+                `;
+                document.body.appendChild(ringNotification);
+
+                setTimeout(() => {
+                    ringNotification.remove();
+                }, 1000);
+            });
+        });
+
+        // Duplo clique no card de HQ para curtir (efeito de estrela)
+        const comicCards = document.querySelectorAll(".comic-card");
+        
+        comicCards.forEach(card => {
+            card.addEventListener("dblclick", () => {
+                const star = document.createElement("span");
+                star.innerHTML = "⭐";
+                star.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%) scale(0);
+                    font-size: 50px;
+                    pointer-events: none;
+                    z-index: 20;
+                    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                `;
+                card.appendChild(star);
+
+                requestAnimationFrame(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(1.5)";
+                });
+
+                card.style.borderColor = "#ffe600";
+                card.style.boxShadow = "0 0 20px #ffe600";
+
+                setTimeout(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(0)";
+                    setTimeout(() => {
+                        star.remove();
+                        card.style.borderColor = "transparent";
+                        card.style.boxShadow = "";
+                    }, 300);
+                }, 600);
+            });
+        });
+
+        // Estilos para animação do anel
+        const dynamicStyles = document.createElement("style");
+        dynamicStyles.innerHTML = `
+            @keyframes floatRing {
+                0% { opacity: 0; transform: translateY(20px); }
+                40% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-30px); }
+            }
+        `;
+        document.head.appendChild(dynamicStyles);
+    });
+    </script>
+</body>
+</html>

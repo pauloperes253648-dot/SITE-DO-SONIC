@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Universe - Galeria de Personagens</title>
+    <style>
+/* ==========================================================================
+   1. RESET & BASE (CORES DO SITE PRINCIPAL SONICTUBE)
+========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f141c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #002fbe;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffe600;
+}
+
+body {
+    background-color: #000000;
+    background-image:
+        radial-gradient(#ffe600 18%, transparent 19%),
+        radial-gradient(#ffe600 18%, transparent 19%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: #ffe600;
+    overflow-x: hidden;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   2. NAVBAR / CABEÇALHO
+========================================================================== */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #002fbe 0%, #001a80 150%);
+    padding: 0 24px;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffe600;
+    text-shadow: 0 0 8px rgba(255, 230, 0, 0.6);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffffff;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-nav {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-nav:hover {
+    background: #ffe600;
+    color: #000000;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. BANNER DE DESTAQUE
+========================================================================== */
+.hero-banner {
+    margin-top: 60px;
+    background: linear-gradient(90deg, #002fbe 0%, #001a80 150%);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 4px solid #ffe600;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #000000;
+    background-color: #ffe600;
+    background-image: 
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2), 3px 3px 0 #e50000;
+    margin-bottom: 12px;
+}
+
+.hero-content p {
+    color: #e6f0ff;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   4. CONTEÚDO PRINCIPAL & SEÇÕES
+========================================================================== */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    width: 100%;
+    flex: 1;
+}
+
+.character-section {
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    padding: 6px 16px;
+    background-color: #ffe600;
+    background-image: 
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    color: #000000;
+    border-radius: 6px;
+    display: inline-block;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2), 3px 3px 0 #e50000;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* ==========================================================================
+   5. CARDS DE PERSONAGENS
+========================================================================== */
+.character-card {
+    background: #141b29;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.character-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px #ffe600;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #1a2436;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.3s ease;
+}
+
+.character-card:hover .image-wrapper img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.card-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.badge.heroi {
+    background: #002fbe;
+    border: 1px solid #ffe600;
+}
+
+.badge.rival {
+    background: #e50000;
+}
+
+.badge.vilao {
+    background: #333333;
+    border: 1px solid #ffe600;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    color: #ffe600;
+    border: 2px solid #e50000;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: linear-gradient(135deg, rgba(229, 0, 0, 0.12), rgba(0, 0, 0, 0.25));
+    box-shadow: 0 0 10px rgba(229, 0, 0, 0.55), 0 0 20px rgba(229, 0, 0, 0.25), inset 0 0 8px rgba(255, 230, 0, 0.15);
+    text-shadow: 0 0 4px rgba(255, 230, 0, 0.9), 0 0 8px rgba(229, 0, 0, 0.6);
+}
+
+.card-info p {
+    font-size: 13px;
+    color: #e6f0ff;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.btn-action {
+    background: #ffe600;
+    color: #000000;
+    font-weight: 800;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 2px 2px 0 #e50000;
+}
+
+.btn-action:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.4), 2px 2px 0 #e50000;
+}
+
+/* ==========================================================================
+   6. RODAPÉ
+========================================================================== */
+.main-footer {
+    background: linear-gradient(180deg, #002fbe 0%, #001254 100%);
+    color: #ffffff;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 4px solid #ffe600;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.main-footer p {
+    color: #e6f0ff;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   7. RESPONSIVO
+========================================================================== */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 0 12px;
+    }
+    .nav-menu {
+        gap: 6px;
+    }
+    .btn-nav {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho Principal -->
+    <header class="main-header">
+        <div class="logo">SONIC<span>TUBE</span></div>
+        <nav class="nav-menu">
+            <a href="index.html" class="btn-nav">Início</a>
+            <a href="#herois" class="btn-nav">Heróis</a>
+            <a href="#rivais" class="btn-nav">Rivais</a>
+            <a href="#viloes" class="btn-nav">Vilões</a>
+        </nav>
+    </header>
+
+    <!-- Banner de Destaque -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Arquivo de Dados: Personagens</h1>
+            <p>Explore a ficha técnica detalhada de todas as lendas, aliados e ameaças do universo mais rápido do mundo.</p>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- SEÇÃO: OS HERÓIS -->
+        <section id="herois" class="character-section">
+            <h2 class="section-title">Os Heróis de Mobius</h2>
+            <div class="grid-container">
+                
+                <!-- Sonic -->
+                <div class="character-card">
+                    <span class="badge heroi">Líder / Velocista</span>
+                    <div class="image-wrapper">
+                        <img src="img/mytopid.com-wallpaper-sonic-56.jpg" alt="Sonic the Hedgehog">
+                    </div>
+                    <div class="card-info">
+                        <h3>Sonic the Hedgehog</h3>
+                        <p>O ouriço mais rápido do mundo. Amante da liberdade e da aventura, vive para correr e deter os planos malignos de Dr. Eggman.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+                <!-- Tails -->
+                <div class="character-card">
+                    <span class="badge heroi">Gênio Mecânico</span>
+                    <div class="image-wrapper">
+                        <img src="img/5e736deba55a11077adadfad0d459110.jpg" alt="Miles 'Tails' Prower">
+                    </div>
+                    <div class="card-info">
+                        <h3>Miles "Tails" Prower</h3>
+                        <p>Uma raposa de duas caudas e o melhor amigo de Sonic. Um gênio mecânico capaz de construir invenções incríveis para ajudar a equipe.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+                <!-- Knuckles -->
+                <div class="character-card">
+                    <span class="badge heroi">Guardião</span>
+                    <div class="image-wrapper">
+                        <img src="img/b69c4395c1163f6304f6af17e06d14f1.jpg" alt="Knuckles the Echidna">
+                    </div>
+                    <div class="card-info">
+                        <h3>Knuckles the Echidna</h3>
+                        <p>O guardião poderoso da Esmeralda Mestre na Ilha dos Anjos. Conhecido por sua força bruta inacreditável e determinação inabalável.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+                <!-- Amy Rose -->
+                <div class="character-card">
+                    <span class="badge heroi">Determinação</span>
+                    <div class="image-wrapper">
+                        <img src="img/loovkoza1vk91.jpg" alt="Amy Rose">
+                    </div>
+                    <div class="card-info">
+                        <h3>Amy Rose</h3>
+                        <p>Uma ouriço alegre e apaixonada que empunha o poderoso Martelo Piko Piko. Ela é o coração da equipe e defende seus amigos com unhas e dentes.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO: RIVAIS E ANTI-HERÓIS -->
+        <section id="rivais" class="character-section">
+            <h2 class="section-title">Rivais & Anti-Heróis</h2>
+            <div class="grid-container">
+
+                <!-- Shadow -->
+                <div class="character-card">
+                    <span class="badge rival">Forma de Vida Suprema</span>
+                    <div class="image-wrapper">
+                        <img src="img/images (3).jpg" alt="Shadow the Hedgehog">
+                    </div>
+                    <div class="card-info">
+                        <h3>Shadow the Hedgehog</h3>
+                        <p>Um rival misterioso e sombrio de Sonic. Criado em laboratório, ele manipula a energia do Caos usando as Esmeraldas para atingir seus próprios objetivos.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+                <!-- Rouge -->
+                <div class="character-card">
+                    <span class="badge rival">Espia / Caçadora</span>
+                    <div class="image-wrapper">
+                        <img src="img/1942257d53c99eb457915e559495fa98.jpg" alt="Rouge the Bat">
+                    </div>
+                    <div class="card-info">
+                        <h3>Rouge the Bat</h3>
+                        <p>Uma morcega espiã talentosa e caçadora de tesouros profissional. Fascinada por joias, divide seu tempo entre agências secretas e roubos de relíquias.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+                <!-- Silver -->
+                <div class="character-card">
+                    <span class="badge rival">Viajante do Tempo</span>
+                    <div class="image-wrapper">
+                        <img src="img/19cc2467a087d545f5d82ec7a84c73ac.jpg" alt="Silver the Hedgehog">
+                    </div>
+                    <div class="card-info">
+                        <h3>Silver the Hedgehog</h3>
+                        <p>Vindo de um futuro destruído, este ouriço usa incríveis poderes de psicocinese (telecinese) para alterar o passado e salvar sua linha do tempo.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO: VILÕES -->
+        <section id="viloes" class="character-section">
+            <h2 class="section-title">Ameaças Globais</h2>
+            <div class="grid-container">
+
+                <!-- Dr. Eggman -->
+                <div class="character-card">
+                    <span class="badge vilao">Cientista Maligno</span>
+                    <div class="image-wrapper">
+                        <img src="img/Eggman 4_6db72f16-410e-47db-b290-71f005e92ad6.jpg" alt="Dr. Eggman">
+                    </div>
+                    <div class="card-info">
+                        <h3>Dr. Ivo "Eggman" Robotnik</h3>
+                        <p>Um cientista brilhante com um QI de 300, obcecado em construir o império robótico "Eggmanland" e escravizar criaturas usando tecnologia.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+                <!-- Metal Sonic -->
+                <div class="character-card">
+                    <span class="badge vilao">Cópia Suprema</span>
+                    <div class="image-wrapper">
+                        <img src="img/images (4).jpg" alt="Metal Sonic">
+                    </div>
+                    <div class="card-info">
+                        <h3>Metal Sonic</h3>
+                        <p>A maior criação mecânica de Eggman. Construído com o único propósito de superar e destruir o Sonic original, mimetizando todas as suas habilidades.</p>
+                        <button class="btn-action">Ver Perfil Completo</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Sonic Universe. Arquivo ultra detalhado desenvolvido por um fã de velocidade.</p>
+    </footer>
+
+    <!-- JAVASCRIPT: EFEITOS INTERATIVOS -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const actionButtons = document.querySelectorAll(".btn-action");
+        const characterCards = document.querySelectorAll(".character-card");
+
+        // 1. Efeito de notificação de anel ao clicar nos botões de perfil
+        actionButtons.forEach(btn => {
+            btn.addEventListener("click", function (e) {
+                const ringNotification = document.createElement("div");
+                ringNotification.innerHTML = "🪙 Perfil Carregado!";
+                ringNotification.style.cssText = `
+                    position: fixed;
+                    bottom: 25px;
+                    right: 25px;
+                    background: #ffe600;
+                    color: #000000;
+                    font-weight: 900;
+                    padding: 10px 18px;
+                    border-radius: 30px;
+                    box-shadow: 0 0 15px #ffe600, 3px 3px 0 #e50000;
+                    z-index: 9999;
+                    font-size: 14px;
+                    pointer-events: none;
+                    animation: floatRing 1s ease forwards;
+                `;
+                document.body.appendChild(ringNotification);
+
+                setTimeout(() => {
+                    ringNotification.remove();
+                }, 1000);
+            });
+        });
+
+        // 2. Efeito de duplo clique para curtir (estrela nos cards de personagem)
+        characterCards.forEach(card => {
+            card.addEventListener("dblclick", () => {
+                const star = document.createElement("span");
+                star.innerHTML = "⭐";
+                star.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%) scale(0);
+                    font-size: 50px;
+                    pointer-events: none;
+                    z-index: 20;
+                    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                `;
+                card.appendChild(star);
+
+                requestAnimationFrame(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(1.5)";
+                });
+
+                card.style.borderColor = "#ffe600";
+                card.style.boxShadow = "0 0 20px #ffe600";
+
+                setTimeout(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(0)";
+                    setTimeout(() => {
+                        star.remove();
+                        card.style.borderColor = "transparent";
+                        card.style.boxShadow = "";
+                    }, 300);
+                }, 600);
+            });
+        });
+
+        // 3. Estilos de animação dinâmicos
+        const dynamicStyles = document.createElement("style");
+        dynamicStyles.innerHTML = `
+            @keyframes floatRing {
+                0% { opacity: 0; transform: translateY(20px); }
+                40% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-30px); }
+            }
+        `;
+        document.head.appendChild(dynamicStyles);
+    });
+    </script>
+</body>
+</html>

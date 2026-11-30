@@ -1,0 +1,153 @@
+/* Importação de uma fonte moderna e limpa similar à da imagem */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0b0f19;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #ffffff;
+    padding: 20px;
+}
+
+/* Container principal seguindo as bordas e cores da referência */
+.container {
+    background-color: #12192c;
+    border: 2px solid #1d3573;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 30px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* Logo Sonic Tube customizada */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.logo .sonic {
+    color: #ff3344; /* Vermelho característico do Sonic */
+    text-transform: uppercase;
+    font-style: italic;
+    text-shadow: 2px 2px #000;
+}
+
+.logo .tube {
+    background-color: #ffcc00;
+    color: #000000;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* Título da Página */
+h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+/* Grupo de Inputs */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    background-color: #1a233d;
+    border: 1px solid #233258;
+    border-radius: 6px;
+    padding: 14px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #ffcc00;
+}
+
+.input-group input::placeholder {
+    color: #4a5568;
+}
+
+/* Botão de Envio Amarelo */
+.btn-submit {
+    width: 100%;
+    background-color: #ffcc00;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+    background-color: #e6b800;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Texto descritivo inferior */
+.description-text {
+    font-size: 12px;
+    color: #718096;
+    line-height: 1.6;
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+/* Links de navegação do rodapé */
+.footer-links {
+    font-size: 13px;
+}
+
+.footer-links a {
+    color: #ffcc00;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-links .separator {
+    color: #4a5568;
+    margin: 0 8px;
+}

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Universe - Galeria de Fanarts</title>
+    <style>
+/* ==========================================================================
+   1. RESET & BASE (CORES DO SITE PRINCIPAL SONICTUBE)
+========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f141c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #002fbe;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffe600;
+}
+
+body {
+    background-color: #000000;
+    background-image:
+        radial-gradient(#ffe600 18%, transparent 19%),
+        radial-gradient(#ffe600 18%, transparent 19%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: #ffe600;
+    overflow-x: hidden;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   2. NAVBAR / CABEÇALHO
+========================================================================== */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #002fbe 0%, #001a80 150%);
+    padding: 0 24px;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffe600;
+    text-shadow: 0 0 8px rgba(255, 230, 0, 0.6);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffffff;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-nav {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-nav:hover {
+    background: #ffe600;
+    color: #000000;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. BANNER DE DESTAQUE
+========================================================================== */
+.hero-banner {
+    margin-top: 60px;
+    background: linear-gradient(90deg, #002fbe 0%, #001a80 150%);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 4px solid #ffe600;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #000000;
+    background-color: #ffe600;
+    background-image: 
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2), 3px 3px 0 #e50000;
+    margin-bottom: 12px;
+}
+
+.hero-content p {
+    color: #e6f0ff;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   4. CONTEÚDO PRINCIPAL & SEÇÕES
+========================================================================== */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    width: 100%;
+    flex: 1;
+}
+
+.character-section {
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    padding: 6px 16px;
+    background-color: #ffe600;
+    background-image: 
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+        radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    color: #000000;
+    border-radius: 6px;
+    display: inline-block;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2), 3px 3px 0 #e50000;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* ==========================================================================
+   5. CARDS DE FANARTS (PROPORÇÃO WIDESCREEN 16:9 - ESTILO YOUTUBE)
+========================================================================== */
+.character-card {
+    background: #141b29;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.character-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px #ffe600;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Proporção de vídeo do YouTube (Widescreen) */
+    background: #1a2436;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.3s ease;
+}
+
+.character-card:hover .image-wrapper img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.card-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    background: #002fbe;
+    border: 1px solid #ffe600;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    color: #ffe600;
+    border: 2px solid #e50000;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: linear-gradient(135deg, rgba(229, 0, 0, 0.12), rgba(0, 0, 0, 0.25));
+    box-shadow: 0 0 10px rgba(229, 0, 0, 0.55), 0 0 20px rgba(229, 0, 0, 0.25), inset 0 0 8px rgba(255, 230, 0, 0.15);
+    text-shadow: 0 0 4px rgba(255, 230, 0, 0.9), 0 0 8px rgba(229, 0, 0, 0.6);
+}
+
+.card-info p {
+    font-size: 13px;
+    color: #e6f0ff;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.btn-action {
+    background: #ffe600;
+    color: #000000;
+    font-weight: 800;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 2px 2px 0 #e50000;
+}
+
+.btn-action:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.4), 2px 2px 0 #e50000;
+}
+
+/* ==========================================================================
+   6. RODAPÉ
+========================================================================== */
+.main-footer {
+    background: linear-gradient(180deg, #002fbe 0%, #001254 100%);
+    color: #ffffff;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 4px solid #ffe600;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.main-footer p {
+    color: #e6f0ff;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   7. RESPONSIVO
+========================================================================== */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 0 12px;
+    }
+    .nav-menu {
+        gap: 6px;
+    }
+    .btn-nav {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho Principal -->
+    <header class="main-header">
+        <div class="logo">SONIC<span>TUBE</span></div>
+        <nav class="nav-menu">
+            <a href="index.html" class="btn-nav">Início</a>
+            <a href="#galeria" class="btn-nav">Fanarts</a>
+            <a href="#enviar" class="btn-nav">Enviar Arte</a>
+        </nav>
+    </header>
+
+    <!-- Banner de Destaque -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Galeria de Fanarts - Sonic Universe</h1>
+            <p>Explore mais de 20 ilustrações em formato widescreen (16:9) inspiradas no universo de vídeos do SonicTube!</p>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+        <section id="galeria" class="character-section">
+            <h2 class="section-title">Obras em Destaque (20 Fanarts)</h2>
+            <div class="grid-container">
+
+                <!-- 1. Sonic -->
+                <div class="character-card">
+                    <span class="badge">Arte por @SonicFan99</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80" alt="Sonic Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>O Ouriço Azul em Ação</h3>
+                        <p>Uma arte dinâmica capturando Sonic correndo a velocidades supersônicas em Green Hill Zone.</p>
+                        <a href="https://example.com/fanart-sonic-1" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 2. Tails -->
+                <div class="character-card">
+                    <span class="badge">Arte por @TailsWorkshop</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80" alt="Tails Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Invenções nas Nuvens</h3>
+                        <p>Tails calibrando o Tornado com suas duas caudas e seu cérebro genial.</p>
+                        <a href="https://example.com/fanart-tails-2" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 3. Knuckles -->
+                <div class="character-card">
+                    <span class="badge">Arte por @MasterEmerald</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80" alt="Knuckles Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Guardião da Esmeralda</h3>
+                        <p>Knuckles vigilante na Ilha dos Anjos, pronto para defender a relíquia sagrada.</p>
+                        <a href="https://example.com/fanart-knuckles-3" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 4. Amy Rose -->
+                <div class="character-card">
+                    <span class="badge">Arte por @RoseHammer</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563089145-599997674d42?w=600&auto=format&fit=crop&q=80" alt="Amy Rose Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Amor e Justiça Piko Piko</h3>
+                        <p>Amy Rose com seu icônico martelo, exibindo toda sua determinação.</p>
+                        <a href="https://example.com/fanart-amy-4" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 5. Shadow -->
+                <div class="character-card">
+                    <span class="badge">Arte por @ChaosControl</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=80" alt="Shadow Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Forma de Vida Suprema</h3>
+                        <p>Shadow canalizando o poder do Chaos Control sob uma névoa urbana.</p>
+                        <a href="https://example.com/fanart-shadow-5" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 6. Rouge -->
+                <div class="character-card">
+                    <span class="badge">Arte por @BatJewel</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600&auto=format&fit=crop&q=80" alt="Rouge Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Roubo na Noite Neon</h3>
+                        <p>Rouge the Bat planejando seu próximo grande golpe de joias preciosas.</p>
+                        <a href="https://example.com/fanart-rouge-6" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 7. Silver -->
+                <div class="character-card">
+                    <span class="badge">Arte por @FutureChronicles</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80" alt="Silver Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Esperança do Futuro</h3>
+                        <p>Silver manipulando objetos com seus poderes psicocinéticos em ruínas.</p>
+                        <a href="https://example.com/fanart-silver-7" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 8. Blaze -->
+                <div class="character-card">
+                    <span class="badge">Arte por @SolDimension</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&auto=format&fit=crop&q=80" alt="Blaze Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Chamas Dimensionais</h3>
+                        <p>A princesa pirocinética da Dimensão Sol empunhando chamas púrpuras.</p>
+                        <a href="https://example.com/fanart-blaze-8" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 9. Cream -->
+                <div class="character-card">
+                    <span class="badge">Arte por @ChaoGarden</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=600&auto=format&fit=crop&q=80" alt="Cream Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Tarde Agradável no Jardim</h3>
+                        <p>Cream e seu fiel amigo Chao colhendo flores em um dia ensolarado.</p>
+                        <a href="https://example.com/fanart-cream-9" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 10. Vector -->
+                <div class="character-card">
+                    <span class="badge">Arte por @VectorDetect</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&auto=format&fit=crop&q=80" alt="Vector Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Detetives Chaotix</h3>
+                        <p>Vector ouvindo sua playlist favorita enquanto investiga pistas cruciais.</p>
+                        <a href="https://example.com/fanart-vector-10" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 11. Espio -->
+                <div class="character-card">
+                    <span class="badge">Arte por @EspioNinja</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&auto=format&fit=crop&q=80" alt="Espio Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Ninja Invisível</h3>
+                        <p>Espio camuflado nas sombras com sua shuriken pronta para qualquer ameaça.</p>
+                        <a href="https://example.com/fanart-espio-11" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 12. Charmy -->
+                <div class="character-card">
+                    <span class="badge">Arte por @CharmyBee</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1538329972958-465d6d919dcb?w=600&auto=format&fit=crop&q=80" alt="Charmy Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Zumbido Energético</h3>
+                        <p>Charmy voando freneticamente ao redor do escritório dos detetives.</p>
+                        <a href="https://example.com/fanart-charmy-12" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 13. Metal Sonic -->
+                <div class="character-card">
+                    <span class="badge">Arte por @StardustSpeed</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80" alt="Metal Sonic Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Cópia Metálica Letal</h3>
+                        <p>Metal Sonic com olhos brilhantes e aura elétrica em Stardust Speedway.</p>
+                        <a href="https://example.com/fanart-metalsonic-13" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 14. Dr. Eggman -->
+                <div class="character-card">
+                    <span class="badge">Arte por @EggmanEmpire</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80" alt="Dr Eggman Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Império Tecnológico</h3>
+                        <p>Dr. Ivo Robotnik cercado por telas de comando e robôs de última geração.</p>
+                        <a href="https://example.com/fanart-eggman-14" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 15. Super Sonic -->
+                <div class="character-card">
+                    <span class="badge">Arte por @SuperChaos</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=600&auto=format&fit=crop&q=80" alt="Super Sonic Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Poder Dourado Supremo</h3>
+                        <p>Super Sonic envolto em energia divina das sete Esmeraldas do Caos.</p>
+                        <a href="https://example.com/fanart-supersonic-15" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 16. Chaos -->
+                <div class="character-card">
+                    <span class="badge">Arte por @StationSquare</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&auto=format&fit=crop&q=80" alt="Chaos Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Deus das Águas</h3>
+                        <p>Perfect Chaos causando inundação e terror em Station Square.</p>
+                        <a href="https://example.com/fanart-chaos-16" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 17. E-123 Omega -->
+                <div class="character-card">
+                    <span class="badge">Arte por @TeamDark</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&auto=format&fit=crop&q=80" alt="Omega Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Protocolo de Extermínio</h3>
+                        <p>E-123 Omega disparando todas as suas armas pesadas contra inimigos.</p>
+                        <a href="https://example.com/fanart-omega-17" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 18. Big the Cat -->
+                <div class="character-card">
+                    <span class="badge">Arte por @MysticRuins</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&auto=format&fit=crop&q=80" alt="Big the Cat Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Pescaria com Froggy</h3>
+                        <p>Big relaxando nas margens de Mystic Ruins pescando com seu amigo sapo.</p>
+                        <a href="https://example.com/fanart-big-18" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 19. Jet the Hawk -->
+                <div class="character-card">
+                    <span class="badge">Arte por @BabylonRogues</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80" alt="Jet Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>Rei dos Extremos</h3>
+                        <p>Jet the Hawk pilotando sua Extreme Gear em manobras radicais no ar.</p>
+                        <a href="https://example.com/fanart-jet-19" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+                <!-- 20. Sage -->
+                <div class="character-card">
+                    <span class="badge">Arte por @EggnetAI</span>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&auto=format&fit=crop&q=80" alt="Sage Fanart">
+                    </div>
+                    <div class="card-info">
+                        <h3>A Consciência Digital</h3>
+                        <p>Sage flutuando em meio a códigos binários e portais cibernéticos.</p>
+                        <a href="https://example.com/fanart-sage-20" target="_blank" class="btn-action">Ver Fanart Original</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Sonic Universe. Galeria de fanarts desenvolvida com paixão por fãs e velocidade.</p>
+    </footer>
+
+    <!-- JAVASCRIPT: EFEITOS INTERATIVOS -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const actionButtons = document.querySelectorAll(".btn-action");
+        const characterCards = document.querySelectorAll(".character-card");
+
+        // 1. Efeito de notificação ao clicar nos botões de link
+        actionButtons.forEach(btn => {
+            btn.addEventListener("click", function (e) {
+                const ringNotification = document.createElement("div");
+                ringNotification.innerHTML = "🪙 Abrindo Fanart!";
+                ringNotification.style.cssText = `
+                    position: fixed;
+                    bottom: 25px;
+                    right: 25px;
+                    background: #ffe600;
+                    color: #000000;
+                    font-weight: 900;
+                    padding: 10px 18px;
+                    border-radius: 30px;
+                    box-shadow: 0 0 15px #ffe600, 3px 3px 0 #e50000;
+                    z-index: 9999;
+                    font-size: 14px;
+                    pointer-events: none;
+                    animation: floatRing 1s ease forwards;
+                `;
+                document.body.appendChild(ringNotification);
+
+                setTimeout(() => {
+                    ringNotification.remove();
+                }, 1000);
+            });
+        });
+
+        // 2. Efeito de duplo clique para curtir (estrela nos cards de fanart)
+        characterCards.forEach(card => {
+            card.addEventListener("dblclick", () => {
+                const star = document.createElement("span");
+                star.innerHTML = "⭐";
+                star.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%) scale(0);
+                    font-size: 50px;
+                    pointer-events: none;
+                    z-index: 20;
+                    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                `;
+                card.appendChild(star);
+
+                requestAnimationFrame(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(1.5)";
+                });
+
+                card.style.borderColor = "#ffe600";
+                card.style.boxShadow = "0 0 20px #ffe600";
+
+                setTimeout(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(0)";
+                    setTimeout(() => {
+                        star.remove();
+                        card.style.borderColor = "transparent";
+                        card.style.boxShadow = "";
+                    }, 300);
+                }, 600);
+            });
+        });
+
+        // 3. Estilos de animação dinâmicos
+        const dynamicStyles = document.createElement("style");
+        dynamicStyles.innerHTML = `
+            @keyframes floatRing {
+                0% { opacity: 0; transform: translateY(20px); }
+                40% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-30px); }
+            }
+        `;
+        document.head.appendChild(dynamicStyles);
+    });
+    </script>
+</body>
+</html>

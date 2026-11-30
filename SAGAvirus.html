@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic TV Network - Comic Reader & Galeria</title>
+    <style>
+        /* --- PALETA DE CORES & VARIÁVEIS --- */
+        :root {
+            --bg-red: #cc001b;
+            --bg-dark-red: #800010;
+            --tv-body: #181920;
+            --tv-screen-bg: #050508;
+            --sonic-gold: #ffd700;
+            --sonic-cyan: #00f0ff;
+            --sonic-red: #ff1e38;
+            --text-white: #ffffff;
+            --text-muted: #a0a5b5;
+            --glow-red: rgba(255, 30, 56, 0.6);
+            --glow-cyan: rgba(0, 240, 255, 0.5);
+            --glow-gold: rgba(255, 215, 0, 0.5);
+        }
+
+        /* Reset Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f141c;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--sonic-red);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--sonic-gold);
+        }
+
+        /* FUNDO VERMELHO COM BOLHINHAS PRETAS (RETÍCULA ESTILO HQ) */
+        body {
+            background-color: var(--bg-red);
+            background-image: 
+                radial-gradient(#000000 20%, transparent 22%),
+                radial-gradient(#000000 20%, transparent 22%);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            display: inline-block;
+        }
+
+        /* --- BARRA DE NAVEGAÇÃO SUPERIOR --- */
+        .sonic-navbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #0d0d12 0%, #1a0508 50%, #0d0d12 100%);
+            padding: 15px 40px;
+            border-bottom: 4px solid var(--sonic-gold);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            font-style: italic;
+            text-shadow: 0 0 12px var(--sonic-red);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-red { color: var(--sonic-red); }
+        .logo-gold { color: var(--sonic-gold); }
+        .logo-tv { 
+            background: var(--sonic-red); 
+            color: #fff; 
+            padding: 2px 8px; 
+            border-radius: 6px; 
+            font-size: 1.1rem;
+            box-shadow: 0 0 10px var(--glow-red);
+        }
+
+        .search-bar-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sonic-search {
+            background-color: #0b0c10;
+            border: 2px solid var(--sonic-red);
+            padding: 10px 20px;
+            width: 320px;
+            border-radius: 30px 0 0 30px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .sonic-search:focus {
+            border-color: var(--sonic-gold);
+            box-shadow: 0 0 15px var(--glow-gold);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--sonic-red), var(--bg-dark-red));
+            border: 2px solid var(--sonic-red);
+            border-left: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background: var(--sonic-gold);
+            color: #000;
+            border-color: var(--sonic-gold);
+            box-shadow: 0 0 15px var(--glow-gold);
+        }
+
+        .user-panel {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-upload {
+            background: transparent;
+            border: 2px solid var(--sonic-gold);
+            color: var(--sonic-gold);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-upload:hover {
+            background: var(--sonic-gold);
+            color: black;
+            box-shadow: 0 0 18px var(--sonic-gold);
+            transform: scale(1.05);
+        }
+
+        .user-avatar-nav {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--sonic-red), var(--sonic-gold));
+            border: 2px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--glow-red);
+        }
+
+        /* --- LAYOUT DE DUAS COLUNAS PARA O LEITOR --- */
+        .app-container {
+            max-width: 1300px;
+            width: 95%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 968px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- PAINEL LATERAL ESQUERDO (MINIATURAS) --- */
+        .sidebar-left {
+            background-color: var(--tv-body);
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid var(--sonic-red);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px var(--glow-red);
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: var(--sonic-gold);
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .spark-line {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--sonic-gold), var(--sonic-red), transparent);
+            margin-bottom: 15px;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-height: 650px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .thumb-card {
+            position: relative;
+            aspect-ratio: 2/3;
+            background: #0b0c10;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #2a2c38;
+            cursor: pointer;
+            transition: 0.25s;
+            display: block;
+            text-decoration: none;
+        }
+
+        .thumb-card:hover {
+            border-color: var(--sonic-cyan);
+            transform: scale(1.05);
+            box-shadow: 0 0 12px var(--glow-cyan);
+        }
+
+        .thumb-card.active {
+            border-color: var(--sonic-gold);
+            box-shadow: 0 0 14px var(--glow-gold);
+        }
+
+        .thumb-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumb-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(0,0,0,0.85);
+            color: var(--sonic-gold);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--sonic-red);
+        }
+
+        /* --- TELA DE TV COM LUZES LED RGB NO CONTORNO --- */
+        .tv-wrapper {
+            background: var(--tv-body);
+            border-radius: 35px;
+            padding: 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1;
+            border: 4px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.9),
+                inset 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .tv-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -6px; bottom: -6px; left: -6px; right: -6px;
+            background: linear-gradient(45deg, #ff0055, #00f0ff, #ffd700, #00ff66, #9d00ff, #ff0055);
+            background-size: 400%;
+            border-radius: 40px;
+            z-index: -2;
+            animation: rgbGlowAnimation 8s linear infinite;
+            filter: blur(8px);
+            opacity: 0.85;
+        }
+
+        @keyframes rgbGlowAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .tv-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -45px;
+            left: 35%;
+            width: 6px;
+            height: 45px;
+            background: #444;
+            border-radius: 3px;
+            z-index: -3;
+            transform: rotate(-25deg);
+            box-shadow: 0 0 10px var(--sonic-cyan);
+        }
+
+        .tv-screen-bezel {
+            background: #0d0e12;
+            padding: 20px;
+            border-radius: 25px;
+            border: 3px solid #1a1b24;
+            box-shadow: inset 0 0 20px #000;
+            position: relative;
+        }
+
+        .tv-viewport {
+            position: relative;
+            width: 100%;
+            min-height: 550px;
+            background: var(--tv-screen-bg);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 2px solid #222;
+        }
+
+        .comic-image {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tv-controls-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111218;
+            padding: 15px 25px;
+            border-radius: 20px;
+            border: 2px solid var(--sonic-red);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--sonic-red), var(--bg-dark-red));
+            color: white;
+            border: 2px solid var(--sonic-gold);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 10px var(--glow-red);
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: var(--sonic-gold);
+            color: #000;
+            box-shadow: 0 0 18px var(--glow-gold);
+            transform: scale(1.05);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: #444;
+            box-shadow: none;
+        }
+
+        .tv-knobs {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-counter {
+            color: var(--text-white);
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-shadow: 0 0 8px var(--sonic-cyan);
+        }
+
+        .select-page {
+            background: #050508;
+            color: var(--sonic-gold);
+            border: 2px solid var(--sonic-cyan);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-knob {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #444 30%, #111 90%);
+            border: 2px solid var(--sonic-gold);
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(0,0,0,0.8);
+            transition: 0.2s;
+        }
+        .btn-knob:hover {
+            transform: rotate(30deg);
+            box-shadow: 0 0 10px var(--sonic-gold);
+        }
+
+        .comic-details-card {
+            background: #111218;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #252736;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .comic-title {
+            font-size: 1.4rem;
+            color: var(--text-white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .tags-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            color: var(--sonic-cyan);
+            font-size: 0.85rem;
+            font-weight: bold;
+            background: rgba(0, 240, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .interaction-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #222430;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--sonic-red), var(--sonic-gold));
+            border-radius: 50%;
+            border: 2px solid var(--sonic-gold);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            background-color: #0b0c10;
+            color: white;
+            border: 1px solid var(--sonic-red);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--sonic-red);
+            border-color: var(--sonic-gold);
+            box-shadow: 0 0 10px var(--glow-red);
+        }
+
+        .btn-action.active-like {
+            background-color: var(--sonic-red);
+            border-color: var(--sonic-gold);
+        }
+
+        /* --- SEÇÃO INFERIOR: GALERIA DE OUTROS QUADRINHOS --- */
+        .bottom-gallery-section {
+            max-width: 1300px;
+            width: 95%;
+            background: #111218;
+            padding: 30px;
+            border-radius: 25px;
+            border: 3px solid var(--sonic-red);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 20px var(--glow-red);
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--sonic-gold);
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .comic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .comic-card {
+            background: #181920;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #2a2c38;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .comic-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--sonic-gold);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 12px var(--glow-gold);
+        }
+
+        .comic-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--sonic-red);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .comic-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            background: #050508;
+            overflow: hidden;
+        }
+
+        .comic-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .comic-card:hover .comic-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .comic-details {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .comic-issue {
+            font-size: 11px;
+            color: var(--sonic-gold);
+            font-weight: 600;
+            border: 1px solid var(--sonic-red);
+            border-radius: 4px;
+            padding: 2px 6px;
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(255, 30, 56, 0.15);
+            margin-bottom: 8px;
+        }
+
+        .comic-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            color: var(--text-white);
+        }
+
+        .comic-description {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .comic-btn {
+            background: var(--sonic-gold);
+            color: #000000;
+            font-weight: 800;
+            font-size: 12px;
+            text-align: center;
+            padding: 9px;
+            border-radius: 6px;
+            transition: 0.2s;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .comic-btn:hover {
+            background: #ffffff;
+            box-shadow: 0 0 15px #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGAÇÃO -->
+    <header class="sonic-navbar">
+        <div class="nav-logo">
+            <span class="logo-red">SONIC</span><span class="logo-gold">DASH</span><span class="logo-tv">TV</span>
+        </div>
+        <div class="search-bar-container">
+            <input type="text" class="sonic-search" placeholder="Buscar edições, capítulos, arcos...">
+            <button class="search-btn">Buscar</button>
+        </div>
+        <div class="user-panel">
+            <button class="btn-upload">⚡ Enviar HQ</button>
+            <div class="user-avatar-nav"></div>
+        </div>
+    </header>
+
+    <!-- CONTAINER PRINCIPAL DO LEITOR DE TV -->
+    <div class="app-container">
+        
+        <!-- PAINEL ESQUERDO: MINIATURAS DA EDIÇÃO ATUAL -->
+        <aside class="sidebar-left">
+            <h2 class="sidebar-title">PÁGINAS (4 - 21)</h2>
+            <div class="spark-line"></div>
+            
+            <div id="pagesGrid" class="pages-grid"></div>
+        </aside>
+
+        <!-- CONTAINER DIREITO: LEITOR DE TV COM LEDS RGB -->
+        <main class="tv-wrapper">
+            <div class="tv-screen-bezel">
+                <div class="tv-viewport">
+                    <a id="comicLink" href="img/04.jpg" target="_blank">
+                        <img id="comicDisplay" class="comic-image" src="img/04.jpg" alt="Página de Quadrinhos">
+                    </a>
+                </div>
+            </div>
+
+            <!-- CONTROLES DA TV -->
+            <div class="tv-controls-panel">
+                <button id="btnPrev" class="btn-nav">◀ Anterior</button>
+                
+                <div class="tv-knobs">
+                    <div class="page-counter">
+                        Página <select id="pageSelect" class="select-page"></select> de <span id="totalPages">21</span>
+                    </div>
+                    <button class="btn-knob" title="Canal Aleatório" onclick="randomPage()"></button>
+                </div>
+
+                <button id="btnNext" class="btn-nav">Próxima ▶</button>
+            </div>
+
+            <!-- DETALHES DA HQ E AÇÕES INTERATIVAS -->
+            <div class="comic-details-card">
+                <div class="tags-container">
+                    <span class="tag">#SonicTheHedgehog</span>
+                    <span class="tag">#TVReader</span>
+                    <span class="tag">#EdicaoEspecial</span>
+                </div>
+                <h1 class="comic-title">Sonic Network Comics - Edição Especial</h1>
+                
+                <div class="interaction-row">
+                    <div class="author-info">
+                        <div class="author-avatar"></div>
+                        <div>
+                            <div style="font-weight: bold;">PLANETA SONIC COMICS</div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem;">842 mil leitores ativos</div>
+                        </div>
+                    </div>
+                    <div class="action-btns">
+                        <button id="likeBtn" class="btn-action" onclick="toggleLike()">👍 <span id="likeCount">1.4k</span></button>
+                        <button class="btn-action" onclick="shareComic()">🚀 Compartilhar</button>
+                        <button id="favBtn" class="btn-action" onclick="toggleFav()">⭐ Favoritar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- SEÇÃO INFERIOR: GALERIA DE OUTROS QUADRINHOS -->
+    <section class="bottom-gallery-section">
+        <h2 class="section-title">EXPLORAR MAIS QUADRINHOS</h2>
+        <p class="section-subtitle">Descubra outras edições clássicas, arcos e edições especiais do universo Sonic.</p>
+        <div class="spark-line" style="margin-bottom: 25px;"></div>
+
+        <div class="comic-grid">
+
+            <!-- CAPA 01 -->
+            <div class="comic-card">
+                <span class="comic-badge">Destaque</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho1.jpg" alt="Sonic The Hedgehog Edição 1">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #01</span>
+                    <h2 class="comic-card-title">O Começo de uma Nova Era</h2>
+                    <p class="comic-description">Neo Metal Sonic ativa um exército remanescente de Badniks. Sonic precisa se aliar a velhos amigos para conter a ameaça.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 02 (ESTA É A EDIÇÃO 15 ATUALMENTE ABERTA) -->
+            <div class="comic-card" style="border-color: var(--sonic-gold);">
+                <span class="comic-badge" style="background: var(--sonic-gold); color: #000;">Lendo Agora</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho2.jpg" alt="Sonic The Hedgehog Edição 15">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #15</span>
+                    <h2 class="comic-card-title">A Saga do Zombot</h2>
+                    <p class="comic-description">O vírus de metal do Dr. Eggman começa a se espalhar descontroladamente, transformando cidadãos e heróis em robôs orgânicos.</p>
+                    <a href="SAGAvirus.html" class="comic-btn">📺 Edição Atual</a>
+                </div>
+            </div>
+
+            <!-- CAPA 03 -->
+            <div class="comic-card">
+                <span class="comic-badge">Raro</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho3.jpg" alt="Sonic The Hedgehog Edição Especial">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">Archie Comics — Clássico</span>
+                    <h2 class="comic-card-title">Confronto Multiverso</h2>
+                    <p class="comic-description">Uma viagem nostálgica pelas realidades alternativas dos Guerreiros da Liberdade em uma das fases mais marcantes.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 04 -->
+            <div class="comic-card">
+                <span class="comic-badge">Ação Total</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho4.jpg" alt="Sonic e Shadow">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #24</span>
+                    <h2 class="comic-card-title">Aliança Inevitável</h2>
+                    <p class="comic-description">Sonic e Shadow precisam superar suas diferenças ideológicas para enfrentar uma ameaça iminente.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 05 -->
+            <div class="comic-card">
+                <span class="comic-badge">Imperdível</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho5.jpg" alt="Sonic Edição 50">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Edição #50</span>
+                    <h2 class="comic-card-title">O Confronto Final</h2>
+                    <p class="comic-description">A conclusão épica da batalha pelo controle do Master Emerald, reunindo todos os heróis.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 06 -->
+            <div class="comic-card">
+                <span class="comic-badge">Especial</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/quadrinho6.jpg" alt="Super Sonic">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">Fleetway — Especial</span>
+                    <h2 class="comic-card-title">Super Sonic Descontrolado</h2>
+                    <p class="comic-description">A forma Super de Sonic ganha consciência própria, colocando o ouriço em uma corrida contra o tempo.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 07 -->
+            <div class="comic-card">
+                <span class="comic-badge">Clássico</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/IDW56CoverA1.webp" alt="Archie Comics 100">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">Archie Comics — Edição #100</span>
+                    <h2 class="comic-card-title">O Legado de Mobius</h2>
+                    <p class="comic-description">Uma edição comemorativa dupla celebrando os maiores momentos e segredos do passado.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+            <!-- CAPA 08 -->
+            <div class="comic-card">
+                <span class="comic-badge">Nova Fase</span>
+                <div class="comic-image-wrapper">
+                    <img src="img/228817910dc657e17b966077b15a014b.jpg" alt="Missão G.U.N.">
+                </div>
+                <div class="comic-details">
+                    <span class="comic-issue">IDW Publishing — Anual</span>
+                    <h2 class="comic-card-title">Missão Secreta da G.U.N.</h2>
+                    <p class="comic-description">Shadow e Rouge lideram uma operação de infiltração de alto risco nas bases ocultas de Eggman.</p>
+                    <a href="#" class="comic-btn">Ler Detalhes</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const startPage = 4;
+        const totalPages = 21;
+        let currentPage = 4;
+        let liked = false;
+        let favorited = false;
+        let likes = 1420;
+
+        const pages = [];
+        for (let i = startPage; i <= totalPages; i++) {
+            const formattedName = String(i).padStart(2, '0');
+            pages.push({
+                number: i,
+                url: `img/${formattedName}.jpg`
+            });
+        }
+
+        const comicDisplay = document.getElementById('comicDisplay');
+        const comicLink = document.getElementById('comicLink');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const pageSelect = document.getElementById('pageSelect');
+        const pagesGrid = document.getElementById('pagesGrid');
+
+        function initReader() {
+            renderSelectOptions();
+            renderGrid();
+            loadPage(currentPage);
+
+            btnPrev.addEventListener('click', () => changePage(currentPage - 1));
+            btnNext.addEventListener('click', () => changePage(currentPage + 1));
+            
+            pageSelect.addEventListener('change', (e) => {
+                changePage(parseInt(e.target.value));
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') changePage(currentPage - 1);
+                if (e.key === 'ArrowRight') changePage(currentPage + 1);
+            });
+        }
+
+        function loadPage(pageNumber) {
+            if (pageNumber < startPage || pageNumber > totalPages) return;
+
+            currentPage = pageNumber;
+            comicDisplay.style.opacity = '0';
+            comicDisplay.style.transform = 'scale(0.97)';
+
+            setTimeout(() => {
+                const pageData = pages.find(p => p.number === currentPage);
+                if (pageData) {
+                    comicDisplay.src = pageData.url;
+                    comicLink.href = pageData.url;
+                }
+                comicDisplay.style.opacity = '1';
+                comicDisplay.style.transform = 'scale(1)';
+            }, 120);
+
+            pageSelect.value = currentPage;
+            btnPrev.disabled = currentPage === startPage;
+            btnNext.disabled = currentPage === totalPages;
+
+            updateActiveGridThumb();
+        }
+
+        function changePage(targetPage) {
+            if (targetPage >= startPage && targetPage <= totalPages) {
+                loadPage(targetPage);
+            }
+        }
+
+        function randomPage() {
+            const rand = Math.floor(Math.random() * (totalPages - startPage + 1)) + startPage;
+            changePage(rand);
+        }
+
+        function renderSelectOptions() {
+            pageSelect.innerHTML = '';
+            pages.forEach(page => {
+                const opt = document.createElement('option');
+                opt.value = page.number;
+                opt.textContent = page.number;
+                pageSelect.appendChild(opt);
+            });
+            document.getElementById('totalPages').textContent = totalPages;
+        }
+
+        function renderGrid() {
+            pagesGrid.innerHTML = '';
+            pages.forEach((page) => {
+                const cardLink = document.createElement('a');
+                cardLink.href = page.url;
+                cardLink.className = `thumb-card ${page.number === currentPage ? 'active' : ''}`;
+                cardLink.id = `thumb-page-${page.number}`;
+
+                cardLink.onclick = (e) => {
+                    e.preventDefault();
+                    loadPage(page.number);
+                };
+
+                cardLink.innerHTML = `
+                    <img src="${page.url}" alt="Pág ${page.number}">
+                    <span class="thumb-badge">${page.number}</span>
+                `;
+
+                pagesGrid.appendChild(cardLink);
+            });
+        }
+
+        function updateActiveGridThumb() {
+            document.querySelectorAll('.thumb-card').forEach(card => card.classList.remove('active'));
+            const activeCard = document.getElementById(`thumb-page-${currentPage}`);
+            if (activeCard) {
+                activeCard.classList.add('active');
+                activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function toggleLike() {
+            liked = !liked;
+            const likeBtn = document.getElementById('likeBtn');
+            const likeCount = document.getElementById('likeCount');
+            
+            if (liked) {
+                likes++;
+                likeBtn.classList.add('active-like');
+            } else {
+                likes--;
+                likeBtn.classList.remove('active-like');
+            }
+            likeCount.textContent = (likes / 1000).toFixed(1) + 'k';
+        }
+
+        function toggleFav() {
+            favorited = !favorited;
+            const favBtn = document.getElementById('favBtn');
+            favBtn.style.backgroundColor = favorited ? 'var(--sonic-gold)' : '#0b0c10';
+            favBtn.style.color = favorited ? '#000' : '#fff';
+        }
+
+        function shareComic() {
+            navigator.clipboard.writeText(window.location.href);
+            alert('Link do quadrinho copiado para a área de transferência! 🚀');
+        }
+
+        window.onload = initReader;
+    </script>
+</body>
+</html>

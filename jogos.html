@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Dash Network - Arcade Retrô Mega Drive</title>
+    <style>
+        :root {
+            --bg-yellow: #ffd700;
+            --sonic-blue: #002fbe;
+            --sonic-dark-blue: #001a80;
+            --sonic-card-blue: #0b1a4a;
+            --sonic-cintilante-cyan: #00f0ff;
+            --sonic-gold-ring: #ffe600;
+            --sonic-red: #e50000;
+            --text-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-yellow);
+            background-image: 
+                radial-gradient(rgba(255, 140, 0, 0.15) 18%, transparent 19%),
+                radial-gradient(rgba(255, 140, 0, 0.15) 18%, transparent 19%);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            color: #0a0f18;
+            padding: 0 0 50px 0;
+            overflow-x: hidden;
+        }
+
+        .sonic-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, var(--sonic-blue) 0%, var(--sonic-dark-blue) 100%);
+            padding: 15px 40px;
+            border-bottom: 4px solid var(--sonic-gold-ring);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            font-style: italic;
+            color: var(--sonic-cintilante-cyan);
+        }
+
+        .logo-gold { color: var(--sonic-gold-ring); }
+        .logo-net { color: var(--text-white); font-size: 1.2rem; }
+
+        .nav-status {
+            background: var(--sonic-card-blue);
+            color: var(--sonic-gold-ring);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--sonic-gold-ring);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .arcade-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-header-banner {
+            width: 100%;
+            background: var(--sonic-card-blue);
+            border: 2px solid var(--sonic-blue);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
+        .game-header-banner h1 {
+            color: var(--text-white);
+            font-size: 2rem;
+            text-shadow: 0 0 10px var(--sonic-gold-ring);
+            font-style: italic;
+        }
+
+        .game-header-banner p {
+            color: var(--sonic-cintilante-cyan);
+            margin-top: 5px;
+        }
+
+        .cyber-console {
+            width: 100%;
+            background: linear-gradient(135deg, var(--sonic-blue) 0%, var(--sonic-card-blue) 100%);
+            padding: 24px;
+            border-radius: 24px;
+            position: relative;
+            border: 3px solid var(--sonic-gold-ring);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* CONTAINER DO EMULADOR */
+        .screen-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 14px;
+            background-color: #000;
+            border: 3px solid var(--sonic-gold-ring);
+            overflow: hidden;
+        }
+
+        #emulator-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .console-led-bar {
+            height: 8px;
+            background: linear-gradient(90deg, var(--sonic-red), var(--sonic-gold-ring), var(--sonic-cintilante-cyan));
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .console-controls-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            color: #fff;
+            font-size: 0.9rem;
+            background: var(--sonic-card-blue);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--sonic-blue);
+        }
+
+        .current-game-title {
+            color: var(--sonic-gold-ring);
+            font-weight: bold;
+        }
+
+        .games-selector-section {
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .section-title-spark {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-title-spark h2 {
+            font-size: 1.5rem;
+            color: var(--sonic-card-blue);
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .spark-line-full {
+            flex: 1;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sonic-blue), var(--sonic-gold-ring), transparent);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .game-card {
+            background: var(--sonic-card-blue);
+            border: 2px solid var(--sonic-blue);
+            border-radius: 16px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .game-card:hover {
+            border-color: var(--sonic-gold-ring);
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--sonic-gold-ring);
+        }
+
+        .game-card.active {
+            border-color: var(--sonic-gold-ring);
+            background: linear-gradient(180deg, #081236 0%, var(--sonic-blue) 100%);
+            box-shadow: 0 0 20px var(--sonic-gold-ring);
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 120px;
+            border-radius: 10px;
+            border: 2px solid var(--sonic-gold-ring);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .g-sonic1 { background: linear-gradient(135deg, #002fbe, #e50000); }
+        .g-sonic2 { background: linear-gradient(135deg, #e50000, #ffe600); }
+        .g-sonic3 { background: linear-gradient(135deg, #ffe600, #002fbe); }
+        .g-spinball { background: linear-gradient(135deg, #001a80, #00f0ff); }
+
+        .game-card h3 { color: var(--text-white); font-size: 1.1rem; margin-bottom: 6px; }
+        .game-card span { color: #a0aec0; font-size: 0.85rem; }
+
+        .play-badge {
+            margin-top: 10px;
+            background: var(--sonic-gold-ring);
+            color: #000;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="sonic-navbar">
+        <div class="nav-logo">SONIC<span class="logo-gold">TUBE</span><span class="logo-net">ARCADE</span></div>
+        <div class="nav-status">🎮 RETROBOX ONLINE</div>
+    </header>
+
+    <div class="arcade-container">
+        <div class="game-header-banner">
+            <h1>CENTRAL RETRÔ MEGADRIVE</h1>
+            <p>Clique em "JOGAR AGORA" e aguarde o carregamento do emulador!</p>
+        </div>
+
+        <div class="cyber-console">
+            <div class="screen-wrapper">
+                <div id="emulator-container"></div>
+            </div>
+            <div class="console-led-bar"></div>
+            <div class="console-controls-info">
+                <div>Jogo Ativo: <span id="current-title" class="current-game-title">Sonic The Hedgehog (1991)</span></div>
+                <div>Controles: Setas (Mover) | Z, X, C (Ações) | Enter (Start)</div>
+            </div>
+        </div>
+
+        <section class="games-selector-section">
+            <div class="section-title-spark">
+                <h2>Escolha um Título</h2>
+                <div class="spark-line-full"></div>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card active" onclick="startEmulator('https://cdn.emulatorfiles.com/sega/Sonic%20the%20Hedgehog%20(USA,%20Europe).zip', 'Sonic The Hedgehog (1991)', this)">
+                    <div class="game-thumb g-sonic1">SONIC 1</div>
+                    <h3>Sonic 1</h3>
+                    <span>Sega Genesis • 1991</span>
+                    <div class="play-badge">JOGAR AGORA</div>
+                </div>
+
+                <div class="game-card" onclick="startEmulator('https://cdn.emulatorfiles.com/sega/Sonic%20the%20Hedgehog%202%20(World).zip', 'Sonic The Hedgehog 2 (1992)', this)">
+                    <div class="game-thumb g-sonic2">SONIC 2</div>
+                    <h3>Sonic 2</h3>
+                    <span>Sega Genesis • 1992</span>
+                    <div class="play-badge">JOGAR AGORA</div>
+                </div>
+
+                <div class="game-card" onclick="startEmulator('https://cdn.emulatorfiles.com/sega/Sonic%203%20and%20Knuckles%20(World).zip', 'Sonic 3 & Knuckles (1994)', this)">
+                    <div class="game-thumb g-sonic3">SONIC 3</div>
+                    <h3>Sonic 3 & Knuckles</h3>
+                    <span>Sega Genesis • 1994</span>
+                    <div class="play-badge">JOGAR AGORA</div>
+                </div>
+
+                <div class="game-card" onclick="startEmulator('https://cdn.emulatorfiles.com/sega/Sonic%20Spinball%20(USA).zip', 'Sonic Spinball (1993)', this)">
+                    <div class="game-thumb g-spinball">SPINBALL</div>
+                    <h3>Sonic Spinball</h3>
+                    <span>Sega Genesis • 1993</span>
+                    <div class="play-badge">JOGAR AGORA</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CARREGADOR DO EMULADOR WEB -->
+    <script>
+        function startEmulator(romUrl, title, element) {
+            document.getElementById('current-title').textContent = title;
+
+            // Destroi a instância anterior do emulador para evitar conflito
+            const container = document.getElementById('emulator-container');
+            container.innerHTML = '';
+
+            // Configura o EmuJS
+            window.EmuJS = {
+                gameUrl: romUrl,
+                system: 'segaMD',
+                container: '#emulator-container'
+            };
+
+            // Carrega o script do motor do emulador
+            const script = document.createElement('script');
+            script.src = 'https://cdn.emulatorfiles.com/emujs/loader.js';
+            container.appendChild(script);
+
+            // Atualiza destaque no card selecionado
+            document.querySelectorAll('.game-card').forEach(card => card.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            document.querySelector('.cyber-console').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicia automaticamente com Sonic 1 assim que abrir a página
+        window.onload = function() {
+            startEmulator('https://cdn.emulatorfiles.com/sega/Sonic%20the%20Hedgehog%20(USA,%20Europe).zip', 'Sonic The Hedgehog (1991)', document.querySelector('.game-card.active'));
+        };
+    </script>
+</body>
+</html>

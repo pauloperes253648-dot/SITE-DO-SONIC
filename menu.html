@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicTube - O Universo do Sonic em Vídeos, Imagens e HQs</title>
+    <style>
+/* ==========================================================================
+   1. RESET & BASE
+========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f141c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #002fbe;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffe600;
+}
+
+body {
+  background-color: #000000;
+  background-image:
+    radial-gradient(#ffe600 18%, transparent 19%),
+    radial-gradient(#ffe600 18%, transparent 19%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  color: #ffe600;
+  overflow-x: hidden;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   2. NAVBAR
+========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #002fbe 0%, #001a80 150%);
+  padding: 0 24px;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: auto;
+  height: 42px;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.top-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.top-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.top-nav a {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+  background: #ffe600;
+  color: #000000;
+  transform: translateY(-1px);
+}
+
+.search-box {
+  display: flex;
+  width: min(320px, 25%);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 24px 0 0 24px;
+  outline: none;
+  background: #1a2436;
+  color: #fff;
+  font-size: 13px;
+  transition: box-shadow 0.25s, border 0.25s;
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 0 2px #ffe600;
+}
+
+.search-box button {
+  padding: 0 16px;
+  border: none;
+  background: #ffe600;
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 0 24px 24px 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-box button:hover {
+  background: #e6cf00;
+}
+
+.user-menu {
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  background: #e50000;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 230, 0, 0.5);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.user-avatar:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 16px #ffe600;
+}
+
+/* ==========================================================================
+   3. LAYOUT
+========================================================================== */
+.main-container {
+  display: flex;
+  margin-top: 60px;
+  flex: 1;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #ffd700;
+  /* Bolinhas laranjas bem transparentes (quase invisíveis) na barra lateral amarela */
+  background-image: 
+    radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+    radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  height: calc(100vh - 60px);
+  position: fixed;
+  top: 60px;
+  left: 0;
+  padding-top: 16px;
+  z-index: 90;
+  overflow-y: auto;
+  box-shadow: 4px 0 25px rgba(255, 230, 0, 0.15);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 24px;
+  color: #0a0f18;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 4px 12px;
+  border-radius: 8px;
+}
+
+.sidebar li a:hover,
+.sidebar li.active a {
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(0, 47, 190, 0.4);
+  transform: translateX(4px);
+}
+
+.content {
+  margin-left: 240px;
+  padding: 28px 32px 50px;
+  width: calc(100% - 240px);
+  max-width: 1600px;
+}
+
+/* ==========================================================================
+   4. SEÇÕES & GRID
+========================================================================== */
+.category-section {
+  margin-bottom: 48px;
+}
+
+.category-section h2 {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 24px;
+  padding: 6px 16px;
+  background-color: #ffe600;
+  /* Bolinhas laranjas bem transparentes também nos títulos */
+  background-image: 
+    radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%),
+    radial-gradient(rgba(255, 140, 0, 0.12) 18%, transparent 19%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: #000000;
+  border-radius: 6px;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  box-shadow:
+    0 4px 12px rgba(255, 230, 0, 0.2),
+    3px 3px 0 #e50000;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* ==========================================================================
+   5. CARDS
+========================================================================== */
+.card {
+  background: #141b29;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 1px #ffe600;
+}
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1a2436;
+  overflow: hidden;
+}
+
+.hq-card .thumbnail {
+  aspect-ratio: 2 / 3;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.3s ease;
+}
+
+.card:hover .thumbnail img {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+}
+
+.badge-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e50000;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-info {
+  padding: 12px 14px 16px;
+}
+
+.card-info h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  color: #ffe600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  border: 2px solid #e50000;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(229, 0, 0, 0.12),
+    rgba(0, 0, 0, 0.25)
+  );
+  box-shadow:
+    0 0 10px rgba(229, 0, 0, 0.55),
+    0 0 20px rgba(229, 0, 0, 0.25),
+    inset 0 0 8px rgba(255, 230, 0, 0.15);
+  text-shadow:
+    0 0 4px rgba(255, 230, 0, 0.9),
+    0 0 8px rgba(229, 0, 0, 0.6);
+}
+
+.card-info .author {
+  font-size: 13px;
+  color: #ffe600;
+  font-weight: 500;
+  margin-bottom: 2px;
+  border: 1.5px solid #e50000;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    rgba(229, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.3)
+  );
+  box-shadow:
+    0 0 8px rgba(229, 0, 0, 0.5),
+    inset 0 0 6px rgba(255, 230, 0, 0.12);
+  text-shadow:
+    0 0 3px rgba(255, 230, 0, 0.8),
+    0 0 6px rgba(229, 0, 0, 0.5);
+}
+
+.card-info .stats {
+  font-size: 12px;
+  color: #8a9ab0;
+}
+
+.card-link {
+  display: block;
+  height: 100%;
+}
+
+/* ==========================================================================
+   6. FOOTER (RODAPÉ) - PARTE AZUL AMPLIADA
+========================================================================== */
+.footer {
+  background: linear-gradient(180deg, #002fbe 0%, #001254 100%);
+  color: #ffffff;
+  padding: 60px 40px;
+  margin-left: 240px;
+  border-top: 4px solid #ffe600;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 80;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-content p {
+  color: #e6f0ff;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 230, 0, 0.3);
+}
+
+.footer-links a {
+  color: #ffe600;
+  font-weight: 600;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  transform: translateY(-2px);
+}
+
+.footer-links p {
+  font-weight: bold;
+  color: #ffffff;
+  margin-left: 8px;
+}
+
+/* ==========================================================================
+   7. RESPONSIVO
+========================================================================== */
+@media (max-width: 1100px) {
+  .top-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 72px;
+    padding-top: 8px;
+  }
+
+  .sidebar .nav-text {
+    display: none;
+  }
+
+  .sidebar li a {
+    justify-content: center;
+    padding: 16px 0;
+    margin: 6px 8px;
+  }
+
+  .sidebar li a:hover,
+  .sidebar li.active a {
+    transform: scale(1.05);
+  }
+
+  .content,
+  .footer {
+    margin-left: 72px;
+    width: calc(100% - 72px);
+  }
+
+  .search-box {
+    width: 40%;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .logo-img {
+    max-width: 90px;
+  }
+
+  .search-box {
+    width: 50%;
+  }
+
+  .search-box input {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .content,
+  .footer {
+    margin-left: 0;
+    width: 100%;
+    padding: 30px 16px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .footer-content {
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegação Superior -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/Logo-SonicTube-com-Sonic-e-Anéis-Dourados.gif" alt="SonicTube Logo" class="logo-img" width="500" height="100">
+            </a>
+        </div>
+
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="videos.html">Vídeos</a></li>
+                <li><a href="quadrinhos.html">Quadrinhos</a></li>
+                <li><a href="galeriadeimagens.html">Galeria de Imagens</a></li>
+                <li><a href="personagens.html">Personagens</a></li>
+                <li><a href="jogos.html">Jogos Clássicos</a></li>
+                <li><a href="trilhasSonoras.html">Trilhas Sonoras</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" placeholder="Pesquisar vídeos, imagens, fases, HQs...">
+            <button type="button">Buscar</button>
+        </div>
+
+        <div class="user-menu">
+            <div class="user-avatar" title="Perfil"></div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li class="active">
+                        <a href="index.html">
+                            <img src="img/Sonic-e-Ícone-de-Casa-Brilhante.gif" alt="Início" width="180" height="80">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="videos.html">
+                            <img src="img/hDTh9.jpg" alt="Vídeos" width="180" height="80">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="quadrinhos.html">
+                            <img src="img/DHMef.jpg" alt="Início" width="180" height="80">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="galeriadeimagens.html">
+                            <img src="img/mGn5y.jpg" alt="Galeria de Imagens" width="180" height="80">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="personagens.html">
+                            <img src="img/8LVBf.jpg" alt="Personagens" width="180" height="80">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="jogos.html">
+                            <img src="img/Jogos Clássicos com Eggman.png" alt="Jogos Clássicos" width="180" height="80">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="trilhasSonoras.html">
+                            <img src="img/Silver, Música e Poder Psíquico.png" alt="Trilhas Sonoras" width="180" height="80">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="content">
+
+            <!-- Vídeos em Destaque -->
+            <section class="category-section">
+                <h2>🎬 Vídeos em Destaque</h2>
+                <div class="grid-container">
+
+                    <!-- Card 1 -->
+                    <div class="card video-card">
+                        <a href="sonicvelocidade.html" class="card-link">
+                            <div class="thumbnail">
+                                <img src="img/maxresdefault (1).jpg" alt="Sonic velocidade da luz">
+                                <span class="duration">12:45</span>
+                            </div>
+                            <div class="card-info">
+                                <h3>Comprovado que Sonic pode chegar à velocidade da luz</h3>
+                                <p class="author">PLANETA SONIC</p>
+                                <p class="stats">150 mil visualizações • há 2 dias</p>
+                            </div>
+                        </a>
+                    </div>
+
+                   <!-- Card 2 -->
+    <div class="card video-card">
+        <a href="passandodagreenhillzone.html" class="card-link">
+            <div class="thumbnail">
+                <img src="img/MD_Sonic_the_Hedgehog.png" alt="Green Hill Zone">
+                <span class="duration">08:15</span>
+            </div>
+            <div class="card-info">
+                <h3>Como passar da Green Hill Zone em menos de 30 segundos!</h3>
+                <p class="author">Sonic_SuperSpeed</p>
+                <p class="stats">89 mil visualizações • há 5 dias</p>
+            </div>
+        </a>
+    </div>
+
+<!-- Card 3 -->
+<div class="card video-card" onclick="window.location.href='evoluçãodoshadow.html'" style="cursor: pointer;">
+    <div class="thumbnail">
+        <img src="img/maxresdefault.jpg" alt="Evolução do Shadow">
+        <span class="duration">22:00</span>
+    </div>
+    <div class="card-info">
+        <h3>A Evolução de Shadow the Hedgehog (1991 - 2026)</h3>
+        <p class="author">NerdEchidna</p>
+        <p class="stats">340 mil visualizações • há 1 semana</p>
+    </div>
+</div>
+                    <!-- Card 4 -->
+                    <div class="card video-card">
+                        <div class="thumbnail">
+                            <img src="img/ck0tb9j4mqb7gombc8gq.jpg" alt="Sonic Frontiers">
+                            <span class="duration">15:30</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Todos os segredos e easter eggs de Sonic Frontiers</h3>
+                            <p class="author">GamerKnuckles</p>
+                            <p class="stats">45 mil visualizações • há 3 dias</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="card video-card">
+                        <div class="thumbnail">
+                            <img src="img/Boom 2.52-5.jpg" alt="Derrotar Eggman">
+                            <span class="duration">05:45</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Como derrotar o Eggman no mestre final sem levar dano</h3>
+                            <p class="author">DrEggman_Hater</p>
+                            <p class="stats">12 mil visualizações • há 18 horas</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="card video-card">
+                        <div class="thumbnail">
+                            <img src="img/maxresdefault (2).jpg" alt="Guia de Chao">
+                            <span class="duration">18:20</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Guia definitivo: Como cuidar e evoluir seu Chao</h3>
+                            <p class="author">ChaoGarden_BR</p>
+                            <p class="stats">95 mil visualizações • há 4 dias</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- HQs -->
+            <section class="category-section">
+                <h2>📚 Histórias em Quadrinhos (HQs)</h2>
+                <div class="grid-container">
+
+                    <div class="card hq-card">
+                        <div class="thumbnail hq-thumb-1">
+                            <img src="img/quadrinho1.jpg" alt="Sonic X-Treme">
+                            <span class="badge-tag">Ed. 01</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Sonic The Hedgehog (IDW) - Edição de Estreia</h3>
+                            <p class="author">IDW Publishing</p>
+                            <p class="stats">45 mil leituras • Nova Saga</p>
+                        </div>
+                    </div>
+
+                    <div class="card hq-card">
+                        <div class="thumbnail hq-thumb-2">
+                            <img src="img/quadrinho3.jpg" alt="Sonic X-Treme">
+                            <span class="badge-tag">Ed. 25</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Sonic Universe - A Saga de Shadow e a G.U.N.</h3>
+                            <p class="author">Archie Comics</p>
+                            <p class="stats">28 mil leituras</p>
+                        </div>
+                    </div>
+
+                    <div class="card hq-card">
+                        <div class="thumbnail hq-thumb-3">
+                            <img src="img/quadrinho2.jpg" alt="Sonic X-Treme">
+                            <span class="badge-tag">Especial</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Sonic X-Treme: Edição Especial de Colecionador</h3>
+                            <p class="author">MegaDrive retro</p>
+                            <p class="stats">15 mil leituras</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Imagens & Fanarts -->
+            <section class="category-section">
+                <h2>🖼️ Imagens & Fanarts Oficiais</h2>
+                <div class="grid-container">
+
+                    <div class="card image-card">
+                        <div class="thumbnail img-thumb-1">
+                            <img src="img/Sonic-e-Liga-da-Justica-Capa1.jpg" alt="Sonic e Liga da Justiça">
+                        </div>
+                        <div class="card-info">
+                            <h3>Wallpaper Oficial Sonic x Shadow Generations</h3>
+                            <p class="author">SEGA Official</p>
+                            <p class="stats">12 mil downloads</p>
+                        </div>
+                    </div>
+
+                    <div class="card image-card">
+                        <div class="thumbnail img-thumb-2">
+                            <img src="img/images (5).jpg" alt="Fanart Incrível do Super Sonic">
+                        </div>
+                        <div class="card-info">
+                            <h3>Fanart Incrível do Super Sonic</h3>
+                            <p class="author">AmyRose_Arts</p>
+                            <p class="stats">4.5 mil curtidas</p>
+                        </div>
+                    </div>
+
+                    <div class="card image-card">
+                        <div class="thumbnail img-thumb-3">
+                            <img src="img/4rkqlc54hmnf1.png" alt="Esboços Originais do Knuckles">
+                        </div>
+                        <div class="card-info">
+                            <h3>Esboços Originais do Knuckles</h3>
+                            <p class="author">GamerNostalgia</p>
+                            <p class="stats">1.2 mil curtidas</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer / Rodapé -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 SonicTube - O Universo Fã do Sonic. Todos os direitos reservados, aqui nesse site é de uma pessoa que gosta muito desse universo, e quero que se exploda as pessoas que nao gostam das coisas que eu gosto, esse site foi feito pelo PAULO PERES DOS SANTOS, um jovem inovador e cheio de energia pra mostrar ao mundo o que eu sou capaz.</p>
+            <div class="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Privacidade</a>
+                <a href="#">Contato</a>
+                <p>INSTAGRAM:</p><a href="https://www.youtube.com/redirect?event=channel_header&redir_token=QUlxb01IYlNoQWFZdEU1NmVWSDJCZTlnaFlaZnxBQnJ0Njltc0U4M3cwNVhBY1UtVmx3d3V6X3l2cmFPTGx3YzdvTU1iZUZIdHctX3djT3RhR2tXTzUxZHBSQ3BYSjBQaE1wR3o5akFtdlJiT1hhdXlVWEktQ1ZvTERtT2MwYnFZ&q=https%3A%2F%2Finstagram.com%2Fmega_drive_4_guitar_idol%3Figshid%3DYmMyMTA2M2Y%3D">pp_dos_santos</a>
+                <p>YOUTUBE:</p><a href="https://youtube.com/@superspikegamer?si=D5acLiFqD3vbXVyK">SUPER SPIKE GAMER</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        console.log("SonicTube JS ativado com sucesso para o canal de Paulo Peres dos Santos!");
+
+        // 1. BOAS-VINDAS INTERATIVAS
+        if (!localStorage.getItem("sonictube_welcome")) {
+            setTimeout(() => {
+                alert("⚡ Bem-vindo ao SonicTube!\nO universo fã definitivo do Sonic criado por Paulo Peres dos SANTOS.");
+                localStorage.setItem("sonictube_welcome", "true");
+            }, 600);
+        }
+
+        // 2. BUSCA EM TEMPO REAL NOS CARDS
+        const searchInput = document.querySelector(".search-box input");
+        const searchButton = document.querySelector(".search-box button");
+        const allCards = document.querySelectorAll(".card");
+
+        function executarBusca() {
+            const termo = searchInput.value.toLowerCase().trim();
+
+            allCards.forEach(card => {
+                const titulo = card.querySelector("h3") ? card.querySelector("h3").textContent.toLowerCase() : "";
+                const autor = card.querySelector(".author") ? card.querySelector(".author").textContent.toLowerCase() : "";
+
+                if (titulo.includes(termo) || autor.includes(termo)) {
+                    card.style.display = "block";
+                    card.style.animation = "fadeIn 0.3s ease forwards";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("keyup", executarBusca);
+        }
+
+        if (searchButton) {
+            searchButton.addEventListener("click", (e) => {
+                e.preventDefault();
+                executarBusca();
+            });
+        }
+
+        // 3. EFEITO DE ANEL DOURADO AO CLICAR NOS LINKS
+        const menuLinks = document.querySelectorAll(".top-nav a, .sidebar a, .footer-links a");
+
+        menuLinks.forEach(link => {
+            link.addEventListener("click", function (e) {
+                const ringNotification = document.createElement("div");
+                ringNotification.innerHTML = "🪙 +1 Anel!";
+                ringNotification.style.cssText = `
+                    position: fixed;
+                    bottom: 25px;
+                    right: 25px;
+                    background: #ffe600;
+                    color: #000000;
+                    font-weight: 900;
+                    padding: 10px 18px;
+                    border-radius: 30px;
+                    box-shadow: 0 0 15px #ffe600, 3px 3px 0 #e50000;
+                    z-index: 9999;
+                    font-size: 14px;
+                    pointer-events: none;
+                    animation: floatRing 1s ease forwards;
+                `;
+                document.body.appendChild(ringNotification);
+
+                setTimeout(() => {
+                    ringNotification.remove();
+                }, 1000);
+            });
+        });
+
+        // 4. DUPLO CLIQUE PARA CURTIR (EFEITO DE ESTRELA NO CARD)
+        allCards.forEach(card => {
+            card.style.position = "relative";
+
+            card.addEventListener("dblclick", (e) => {
+                const star = document.createElement("span");
+                star.innerHTML = "⭐";
+                star.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%) scale(0);
+                    font-size: 50px;
+                    pointer-events: none;
+                    z-index: 20;
+                    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                `;
+                card.appendChild(star);
+
+                requestAnimationFrame(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(1.5)";
+                });
+
+                card.style.borderColor = "#ffe600";
+                card.style.boxShadow = "0 0 20px #ffe600";
+
+                setTimeout(() => {
+                    star.style.transform = "translate(-50%, -50%) scale(0)";
+                    setTimeout(() => {
+                        star.remove();
+                        card.style.borderColor = "transparent";
+                        card.style.boxShadow = "";
+                    }, 300);
+                }, 600);
+            });
+        });
+
+        // 5. CLIQUE NO PERFIL DO USUÁRIO
+        const userAvatar = document.querySelector(".user-avatar");
+        if (userAvatar) {
+            userAvatar.addEventListener("click", () => {
+                const nickname = prompt("🎮 Digite seu apelido de jogador para entrar na rede SonicTube:", "Paulo Peres");
+                if (nickname) {
+                    alert(`Perfil ativo como: ${nickname}! Aproveite os vídeos e HQs.`);
+                }
+            });
+        }
+
+        // 6. ESTILOS DE ANIMAÇÃO DINÂMICOS
+        const dynamicStyles = document.createElement("style");
+        dynamicStyles.innerHTML = `
+            @keyframes floatRing {
+                0% { opacity: 0; transform: translateY(20px); }
+                40% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-30px); }
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: scale(0.95); }
+                to { opacity: 1; transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(dynamicStyles);
+    });
+    </script>
+</body>
+</html>
